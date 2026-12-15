@@ -1345,8 +1345,7 @@ namespace Sintering
     prepare_work_vector(BlockVectorType &work, const BlockVectorType &src) const
     {
       if (work.n_blocks() != src.n_blocks() ||
-          !work.block(0).partitioners_are_compatible(
-            *src.block(0).get_partitioner()))
+          !work.partitioners_are_compatible(src))
         work.reinit(src);
     }
 
